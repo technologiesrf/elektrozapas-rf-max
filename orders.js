@@ -139,6 +139,7 @@
       }
 
       sent = true;
+      document.dispatchEvent(new Event("ez:sent"));
       button.textContent = "Заявка отправлена";
       status(
         "Заявка поступила менеджеру в MAX. " +
