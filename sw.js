@@ -1,7 +1,7 @@
-/* Электрозапас РФ — 20261218-photo-r1. Immutable media paths, network-first HTML. */
-const CACHE="elektrozapas-rf-max-lite-20261218-photo-r1";
+/* Электрозапас РФ — 20261218-plain-r2. Immutable media paths, network-first HTML. */
+const CACHE="elektrozapas-rf-max-lite-20261218-plain-r2";
 const BASE=new URL("./",self.registration.scope);
-const SHELL=["./","./index.html","./orders.js?v=77"];
+const SHELL=["./","./index.html","./orders.js?v=78"];
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL.map(p=>new Request(new URL(p,BASE),{cache:"reload"})));await self.skipWaiting();})());});
 self.addEventListener("activate",event=>{event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith("elektrozapas-rf-max-lite-")&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})());});
 self.addEventListener("fetch",event=>{
